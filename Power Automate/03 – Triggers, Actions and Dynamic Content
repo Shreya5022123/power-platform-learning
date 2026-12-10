@@ -1,0 +1,131 @@
+# Triggers, Actions and Dynamic Content
+
+## 1. Triggers
+
+A trigger is the event that starts a Power Automate flow.
+
+Every cloud flow begins with a trigger.
+
+### Common Dataverse trigger
+
+**When a row is added, modified or deleted**
+
+Important configuration fields:
+
+| Field | Description |
+|---|---|
+| Change type | Added, Modified or Deleted |
+| Table name | Dataverse table to monitor |
+| Scope | Defines which records are monitored |
+
+### Change types
+
+- Added: Runs when a new row is created.
+- Modified: Runs when an existing row is updated.
+- Deleted: Runs when a row is deleted.
+
+### Scope
+
+Determines which records are included.
+
+Common options include:
+- User
+- Business Unit
+- Organization
+- Parent: Child Business Units
+
+Exact options depend on the connector and environment.
+
+## 2. Actions
+
+An action is an operation performed after a trigger or another action.
+
+Examples:
+
+| Action | Purpose |
+|---|---|
+| Get a row by ID | Retrieve one Dataverse record. |
+| List rows | Retrieve multiple Dataverse records. |
+| Update a row | Modify an existing record. |
+| Add a new row | Create a Dataverse record. |
+| Send an email (V2) | Send an email through Outlook. |
+| Compose | Store or transform a value for later steps. |
+
+## 3. Trigger vs Action
+
+| Trigger | Action |
+|---|---|
+| Starts the flow. | Performs an operation. |
+| Usually the first step. | Executes after the trigger or another action. |
+| Example: New claim created. | Example: Send claim confirmation. |
+
+## 4. Dynamic Content
+
+Dynamic Content represents values obtained from previous steps in a flow.
+
+For a Dataverse claim trigger, available fields may include:
+
+- Claim Number
+- Claim Amount
+- Claim Date
+- Claim Status
+- Description
+- Row ID
+
+Example:
+
+A Compose action can use the Claim Number dynamic content to display the newly created claim number.
+
+## 5. Expressions
+
+Expressions are formulas used to manipulate data or perform calculations.
+
+Examples:
+
+```text
+add(100, 200)
+```
+
+```text
+toUpper('submitted')
+```
+
+```text
+formatDateTime(utcNow(), 'dd-MM-yyyy')
+```
+
+### Dynamic Content vs Expressions
+
+| Dynamic Content | Expression |
+|---|---|
+| Selects an existing value. | Calculates or transforms a value. |
+| Example: Claim Amount. | Example: multiply Claim Amount by 0.18. |
+
+## 6. Compose action
+
+Compose is used to store or transform a single value without creating a variable.
+
+Example:
+
+- Add Compose.
+- Select Claim Number from Dynamic Content.
+- Save and test the flow.
+- Inspect the Compose output in Run History.
+
+Compose is particularly useful for debugging and testing expressions.
+
+## 7. Flow execution order
+
+Example:
+
+1. Trigger: New insurance claim created.
+2. Compose: Retrieve Claim Number.
+3. Compose: Retrieve Claim Amount.
+4. Condition: Check Claim Amount.
+5. Send notification based on the result.
+
+Actions normally execute in sequence unless branching, parallel execution or run-after configuration changes the execution path.
+
+## 8. Key takeaway
+
+Triggers start flows, actions perform operations, dynamic content passes data between steps, and expressions transform that data.
